@@ -2,15 +2,13 @@
 
 Explain is a [Codex skill](./explain/SKILL.md) that researches your question and answers in your preferred language. Tell it what you already know so it can build on that experience, walk through an example, and link you to the sources it used.
 
-## Install v1.0.0
+## Install or update
 
-Paste this message into a Codex chat with the built-in skill installer.
+Paste this into a Codex chat to get the latest stable version.
 
 ```text
-$skill-installer install https://github.com/devel-solid/explain/tree/v1.0.0/explain
+$skill-installer Install or update the explain skill from the latest stable tag of https://github.com/devel-solid/explain. Use the explain/ folder and skip prereleases. If Explain is already installed, verify the new copy in a temporary folder and back up the current one before replacing it.
 ```
-
-This installs the [v1.0.0 snapshot](https://github.com/devel-solid/explain/tree/v1.0.0). For the latest development version, replace `v1.0.0` with `main`.
 
 Start a new conversation and type `$explain`. If the skill does not appear, restart Codex.
 
