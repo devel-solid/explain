@@ -7,7 +7,7 @@ Explain is a [Codex skill](./explain/SKILL.md) that researches your question and
 Paste this into a Codex chat to get the latest stable version.
 
 ```text
-$skill-installer Install or update the explain skill from the latest stable tag of https://github.com/devel-solid/explain. Use the explain/ folder and skip prereleases. If Explain is already installed, verify the new copy in a temporary folder and back up the current one before replacing it.
+$skill-installer Download the latest stable tag from https://github.com/devel-solid/explain and install its explain/ folder. Replace the entire folder if already installed.
 ```
 
 Start a new conversation and type `$explain`. If the skill does not appear, restart Codex.
