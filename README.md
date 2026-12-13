@@ -1,20 +1,20 @@
-# Codex skills
+# Explain
 
-## [Explain](./explain)
+Explain is a [Codex skill](./explain/SKILL.md) that researches your question and answers in your preferred language. Tell it what you already know so it can build on that experience, walk through an example, and link you to the sources it used.
 
-Ask a question and tell Explain what you already know. It researches the topic and gives you one explanation with examples and links to the sources it used.
-
-### Install
+## Install v1.0.0
 
 Paste this message into a Codex chat with the built-in skill installer.
 
 ```text
-$skill-installer install https://github.com/devel-solid/skills/tree/main/explain
+$skill-installer install https://github.com/devel-solid/explain/tree/v1.0.0/explain
 ```
+
+This installs the [v1.0.0 snapshot](https://github.com/devel-solid/explain/tree/v1.0.0). For the latest development version, replace `v1.0.0` with `main`.
 
 Start a new conversation and type `$explain`. If the skill does not appear, restart Codex.
 
-### Try it
+## Try it
 
 ```text
 $explain Why does a 20% increase followed by a 20% decrease leave a price
@@ -26,7 +26,7 @@ Starting from scratch is a valid background. If you leave out your question or y
 
 **Language.** Explain follows the language you request for the answer, then a preference you have stated in the conversation, then the language of your question. If the choice is unclear, it asks.
 
-### How it works
+## How it works
 
 1. An independent subagent [researches the concepts](./explain/references/prompt-enhancer.md) behind your question and identifies what builds on your experience.
 2. A second subagent [checks the sources and writes the explanation](./explain/references/explanation-writer.md). You receive the explanation and its sources together.
