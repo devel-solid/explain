@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explain"
+  short_description: "Get a researched explanation tailored to what you already know"
+policy:
+  allow_implicit_invocation: true
