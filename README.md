@@ -55,4 +55,4 @@ Check these capabilities in your current session. Installing the skill does not 
 1. The first subagent [researches the concepts](./explain/references/prompt-enhancer.md) and identifies what connects your existing knowledge to your question.
 2. A second subagent [checks the sources and writes the explanation](./explain/references/explanation-writer.md). You receive the explanation, a worked example, and sources in one response.
 
-Both stages use model tokens. Working files can contain your question, background, research notes, and the final answer. Explain prefers a temporary directory outside your project and leaves the files there after the run.
+Both stages use model tokens and search the web using public topic terms. You can ask which files the agents created and how they checked the sources. Working files can contain your question, background, research notes, and the final answer. Explain prefers a temporary directory outside your project and leaves the files there after the run.
