@@ -38,7 +38,7 @@ The question and background below are the two original messages. In this particu
 
 ```text
 <question>
-Why do you usually see APIs written in Node use a connection pool for Postgres while Redis uses a single connection? [$explain](C:\Users\user\.codex\skills\explain\SKILL.md)
+Why do you usually see APIs written in Node use a connection pool for Postgres while Redis uses a single connection?
 </question>
 
 <background>
@@ -46,11 +46,11 @@ I've used both in Node APIs and I understand async/await and the basics of trans
 </background>
 
 <discovery_path>
-C:\Users\user\.codex\tmp\explain\example\01-concept-discovery.md
+/tmp/explain/example/01-concept-discovery.md
 </discovery_path>
 
 <output_path>
-C:\Users\user\.codex\tmp\explain\example\01-enhanced-prompt.md
+/tmp/explain/example/01-enhanced-prompt.md
 </output_path>
 
 <response_language>
@@ -168,7 +168,7 @@ I'm interested in understanding this choice in a Node API. Sizing a specific dep
 ### Subagent response after saving and checking the files
 
 ```text
-C:\Users\user\.codex\tmp\explain\example\01-enhanced-prompt.md
+/tmp/explain/example/01-enhanced-prompt.md
 ```
 
 ## How the example sets the scope of the investigation

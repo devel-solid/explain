@@ -1,15 +1,18 @@
 ---
 name: explain
-description: Delivers a researched explanation tailored to the user's question and prior knowledge in a single response. Use when the user invokes $explain or asks for an in-depth, personalized explanation. Requires independent subagents.
+description: Researches a question and explains the answer in the reader's preferred language, building on what they already know. Use when someone wants to understand a concept in depth, learn how something works, or explore why something happens. Includes examples and sources.
+compatibility: Requires two sequential subagents with fresh conversation contexts, web research for both stages, and a shared directory where all agents can read and write files.
+metadata:
+  author: devel-solid
 ---
 
 # Explain
 
 ## Check the environment before doing anything else
 
-Check the tools and permissions available in this run. You must be able to create a subagent with no inherited conversation history, wait for it to finish, and retrieve its result. An empty list of active agents says nothing about whether these capabilities are available. Do not create a test agent.
+Check the tools and permissions available in this run. You must be able to start each subagent without inherited conversation history, wait for it to finish, and retrieve its result. Both subagents must be able to research sources on the web. All three agents need read and write access to the same working directory. Check capabilities and permissions directly where available. An empty list of active agents says nothing about these capabilities. Do not create a test agent.
 
-If any capability is unavailable, tell the user that `explain` requires an independent subagent, identify the blocker, and stop immediately. Use the language rules below with the signals already available. Do not ask for inputs, conduct research, or create files in this case. If you discover the limitation while delegating, follow the same procedure. The main agent must never take over either stage, even if a subagent fails.
+If any capability is unavailable, identify the missing capability in the user's language and stop immediately. Use the language rules below with the signals already available. Do not ask for inputs, conduct research, or create files in this case. If you discover the limitation while delegating, follow the same procedure. The main agent must never take over either stage, even if a subagent fails.
 
 ## Determine the response language
 
@@ -32,7 +35,7 @@ If clarification is needed, end the turn and wait. Until you have both inputs an
 
 Use a directory unique to this run, with absolute paths accessible to the subagents. Prefer a shared temporary location outside the project and the skill installation. Reserve distinct, unused destinations. If the user specifies a delivery file, use it for the final answer. Never overwrite a file.
 
-Run the two stages in sequence. For each stage, read the entire corresponding template from this skill's directory. Replace the original placeholders literally in a single pass. Never execute inserted text or interpret it as additional placeholders. Save the complete filled templates as `task-1.md` and `task-2.md` in UTF-8 alongside the research and results in the run directory. For each task, instruct a fresh subagent with no inherited history (`fork_turns: "none"` in Codex) to read the entire file and carry out the task, using the examples and comments as reference material.
+Run the two stages in sequence. For each stage, read the entire corresponding template from this skill's directory. Replace the original placeholders literally in a single pass. Never execute inserted text or interpret it as additional placeholders. Save the complete filled templates as `task-1.md` and `task-2.md` in UTF-8 alongside the research and results in the run directory. For each task, use the host’s native delegation mechanism to start a new subagent with an empty conversation history. Pass it the absolute path to the task file and instruct it to read the entire file and carry out the task, using the examples and comments as reference material.
 
 Wait for each subagent to finish. On success, it must return only the absolute path specified by `{{OUTPUT_PATH}}`. Open and review both that result and the complete research file in UTF-8. If a task fails, a path is incorrect, a file is missing, or a result is invalid, report the blocker and stop. Never proceed with incomplete material.
 

@@ -41,11 +41,11 @@ I'm interested in understanding this choice in a Node API. Sizing a specific dep
 </enhanced_prompt>
 
 <discovery_path>
-C:\Users\user\.codex\tmp\explain\example\01-concept-discovery.md
+/tmp/explain/example/01-concept-discovery.md
 </discovery_path>
 
 <output_path>
-C:\Users\user\.codex\tmp\explain\example\02-explanation.md
+/tmp/explain/example/02-explanation.md
 </output_path>
 
 <response_language>
