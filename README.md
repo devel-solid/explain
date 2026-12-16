@@ -46,7 +46,7 @@ Choose an agent that supports [Agent Skills](https://agentskills.io/) and can do
 
 - Start two independent subagents in sequence, each with a fresh conversation history, wait for each to finish, and retrieve its result.
 - Give both subagents access to web research.
-- Share a writable directory with both subagents so they can read and write the same files.
+- Share a working directory where each subagent can read its inputs and create its own outputs. The coordinator needs to append the verified coverage to the research record.
 
 Check these capabilities in your current session. Installing the skill does not grant permissions or enable tools. Explain stops and identifies the blocker if a required capability is unavailable.
 
@@ -54,5 +54,11 @@ Check these capabilities in your current session. Installing the skill does not 
 
 1. The first subagent [researches the concepts](./explain/references/prompt-enhancer.md) and identifies what connects your existing knowledge to your question.
 2. A second subagent [checks the sources and writes the explanation](./explain/references/explanation-writer.md). You receive the explanation, a worked example, and sources in one response.
+
+## Research and file access
+
+The first search uncovers terms the reader may not know. The second checks the explanation independently and can correct earlier findings. Explain keeps the original question and background separate from research suggestions. Both searches encounter third-party content, which can contain misleading instructions. Each agent treats it as evidence only and checks key claims against primary sources.
+
+Where supported, the host restricts each researcher to public lookups and the files for its stage. The writer reads the initial research and saves coverage separately. Only the coordinator appends that coverage after review and creates any requested delivery file. On hosts without per-agent controls these limits rely on the agents following instructions. Markdown alone cannot enforce isolation or eliminate indirect prompt injection risk.
 
 Both stages use model tokens and search the web using public topic terms. You can ask which files the agents created and how they checked the sources. Working files can contain your question, background, research notes, and the final answer. Explain prefers a temporary directory outside your project and leaves the files there after the run.
